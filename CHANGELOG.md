@@ -40,6 +40,7 @@ metadata and the backend fallback mirror it.
 
 ### Fixed
 
+- A dubbing preview that times out no longer deletes its source-slice reference while the worker is still reading it (#4819)
 - Mac App Store builds no longer include Tcl/Tk or the Accelerate-linked SciPy that App Review flags as private API, and the build fails if a flagged symbol returns (#4812)
 - The Windows ARM64 installer installs VoiceStudio.exe again instead of finishing with no app to open (#4791) — thanks @Roshan-w!
 - Stories and cloned-voice generation on 8 GB Apple Silicon Macs get a longer, length-scaled time limit, so long renders are no longer cut off at about 6 minutes (#4802)
