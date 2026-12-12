@@ -12,6 +12,7 @@ metadata and the backend fallback mirror it.
 
 **Highlights**
 
+- Switch between 50 interface languages from the globe menu on desktop, web and mobile
 - Generation no longer stalls behind a timed-out job, and 8 GB Macs get the time long Stories renders need
 - TTS after a low-VRAM offload, Windows ROCm 7 transcription and audio.cpp engines in Docker no longer crash or hang
 - Pronunciation entries can match neighboring words, Tagalog joins the dubbing languages, and MCP can require the API key
