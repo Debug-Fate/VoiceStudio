@@ -962,20 +962,23 @@ def test_source_slices_outlive_a_started_worker_when_the_guard_raises_unexpected
     monkeypatch.setattr(dg, "run_on_gpu_pool_guarded", guard)
 
     async def verify():
-        with dg._SourceSliceInputs() as slices:
-            directory = Path(slices._directory.name)
-            (directory / "slice.wav").write_bytes(b"fixture")
+        try:
+            with dg._SourceSliceInputs() as slices:
+                directory = Path(slices._directory.name)
+                (directory / "slice.wav").write_bytes(b"fixture")
 
-            def fn():
-                entered.set()
-                allow_return.wait(HELD_WORKER_S)
-                return (directory / "slice.wav").read_bytes()
+                def fn():
+                    entered.set()
+                    allow_return.wait(HELD_WORKER_S)
+                    return (directory / "slice.wav").read_bytes()
 
-            with pytest.raises(RuntimeError, match="after the job started"):
-                await slices.run_guarded(fn, what="test", timeout=1)
-        assert directory.is_dir(), "the running worker still owns its slices"
-        allow_return.set()
-        worker["thread"].join(5)
+                with pytest.raises(RuntimeError, match="after the job started"):
+                    await slices.run_guarded(fn, what="test", timeout=1)
+            assert directory.is_dir(), "the running worker still owns its slices"
+        finally:
+            allow_return.set()
+            if "thread" in worker:
+                worker["thread"].join(5)
         assert not directory.exists()
 
     asyncio.run(verify())
